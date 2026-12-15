@@ -746,7 +746,8 @@
     uniform float uBackFade;   // the back shell fades in as the head leaves the drawn pose
     // Expressions. uForm = 0: the eyes exactly as drawn. 1: reshape them —
     uniform float uForm;
-    uniform vec3 uFormK;       // lid (1 open → 0 closed), bend (closed line → ^ arc), cut (angry slant)
+    uniform vec3 uFormK;
+    uniform vec3 uFormKR;       // lid (1 open → 0 closed), bend (closed line → ^ arc), cut (angry slant)
     uniform vec4 uEyeL;        // left / right eye in the eye texture: center (uv), half size (uv)
     uniform vec4 uEyeR;
     uniform vec3 uEyeColL;     // the left eye's color (for the closed / ^ strokes)
@@ -828,37 +829,51 @@
     vec4 formedEye(vec2 t) {
       bool right = t.x > 0.5 * (uEyeL.x + uEyeR.x);
       vec4 g = right ? uEyeR : uEyeL;
-      float lid = uFormK.x, bend = uFormK.y, cut = uFormK.z;
+      vec3 fk = right ? uFormKR : uFormK;
+      float lid = fk.x, bend = fk.y, cut = fk.z;
+      vec3 lashCol = (right ? uEyeColR : uEyeColL) * 0.34;
       vec4 e = vec4(0.0);
       if (lid > 0.04) {
-        // Lids: the drawn eye squashed toward its center.
-        vec2 ts = vec2(t.x, g.y + (t.y - g.y) / lid);
-        e = eyeTex(ts, log2(lid), right);
-        if (cut > 0.0) {
-          // Angry: the upper lid comes down at a slant, lowest at the inner corner.
-          vec2 n = (ts - g.xy) / g.zw;
+        // Anti-cracking lids: gentle vertical squash + clean upper-lid clip with standard mipmapping (bias 0.0)
+        float sq = lid > 1.0 ? lid : mix(0.62, 1.0, lid);
+        vec2 ts = vec2(t.x, g.y + (t.y - g.y) / sq);
+        vec2 n = (ts - g.xy) / g.zw;
+        if (abs(n.x) <= 1.18 && abs(n.y) <= 1.18) {
+          e = eyeTex(ts, 0.0, right);
+          float lidDrop = lid < 0.98 ? (1.0 - lid) * 1.15 : 0.0;
+          float ac = abs(cut);
           n.x *= right ? -1.0 : 1.0; // −1 outer side … +1 inner side
-          float k = 0.75 * cut;
-          float d = (n.y - mix(-1.25, -0.5, cut) - k * n.x) * g.w * lid;
-          d /= sqrt(1.0 + k * k * (g.w * lid / g.z) * (g.w * lid / g.z));
-          e *= smoothstep(-0.6 * uPx, 0.6 * uPx, d);
+          float k = 0.62 * cut;
+          float baseTop = -1.18 + min(lidDrop + ac * 0.34, 0.88);
+          if (lidDrop > 0.01 || ac > 0.001) {
+            float d = (n.y - baseTop - k * n.x) * g.w * sq;
+            d /= sqrt(1.0 + k * k * (g.w * sq / g.z) * (g.w * sq / g.z));
+            e *= smoothstep(-0.8 * uPx, 0.8 * uPx, d);
+            float lidTh = max(0.062 * g.z, 0.9 * uPx);
+            float inW = 1.0 - smoothstep(0.84, 1.02, abs(n.x));
+            float showLash = max(smoothstep(0.06, 0.22, ac), smoothstep(0.08, 0.25, lidDrop));
+            float lashCov = (1.0 - smoothstep(0.0, lidTh, abs(d))) * inW * showLash;
+            e += vec4(lashCol, 1.0) * max(lashCov - e.a, 0.0);
+          }
         }
       }
-      // Closed: a thin rounded line that grows as the lids meet; happy bends it into a ^.
-      float th = (1.0 - smoothstep(0.1, 0.5, lid)) * max(mix(0.2, 0.26, bend) * g.z, 0.9 * uPx);
+      // Closed: crisp thin anime eyelash line (bend > 0 = happy ^, bend == 0 = serene —, bend < 0 = gentle U).
+      float th = (1.0 - smoothstep(0.1, 0.48, lid)) * max(mix(0.068, 0.088, abs(bend)) * g.z, 0.85 * uPx);
       if (th > 0.0) {
         vec2 a = vec2(t.x - g.x, g.y - t.y); // y up
-        float hw = 0.92 * g.z;
+        float hw = 0.90 * g.z;
+        float ab = abs(bend);
         float d;
-        if (bend < 0.01) {
+        if (ab < 0.01) {
           d = length(vec2(max(abs(a.x) - hw, 0.0), a.y)) - th;
         } else {
-          float S = bend * 0.62 * hw;  // height of the arc
+          float S = ab * 0.56 * hw;
           float R = (hw * hw + S * S) / (2.0 * S);
-          d = sdArc(a - vec2(0.0, 0.5 * S - R), vec2(hw / R, (R - S) / R), R, th);
+          vec2 aa = bend < 0.0 ? vec2(a.x, -a.y) : a;
+          d = sdArc(aa - vec2(0.0, 0.5 * S - R), vec2(hw / R, (R - S) / R), R, th);
         }
         float cov = 1.0 - smoothstep(-0.6 * uPx, 0.6 * uPx, d);
-        e += vec4(right ? uEyeColR : uEyeColL, 1.0) * max(cov - e.a, 0.0);
+        e += vec4(lashCol, 1.0) * max(cov - e.a, 0.0);
       }
       return e;
     }
@@ -978,6 +993,7 @@
         uAnchor: U('uAnchor'),
         uForm: U('uForm'),
         uFormK: U('uFormK'),
+        uFormKR: U('uFormKR'),
         uEyeL: U('uEyeL'),
         uEyeR: U('uEyeR'),
         uEyeColL: U('uEyeColL'),
@@ -1296,16 +1312,26 @@
       const eyeMode = !eyes ? 0 : rig.eyes.mode === 'sprite' ? 2 : 1;
       // Expressions reshape the eyes (needs their measured size, see eyeGeometry()).
       const geo = eyes && av.eyeGeo;
-      const form = !!geo && (fx.lid < 0.999 || fx.bend > 0.001 || fx.cut > 0.001);
+      const lidR = fx.lidR ?? fx.lid;
+      const bendR = fx.bendR ?? fx.bend;
+      const cutR = fx.cutR ?? fx.cut;
+      const form =
+        !!geo &&
+        (Math.abs(fx.lid - 1) > 0.001 ||
+          Math.abs(fx.bend) > 0.001 ||
+          Math.abs(fx.cut) > 0.001 ||
+          Math.abs(lidR - 1) > 0.001 ||
+          Math.abs(bendR) > 0.001 ||
+          Math.abs(cutR) > 0.001);
       gl.uniform1f(loc.uForm, form ? 1 : 0);
       const lights = eyeMode === 2 ? eyeLights(rig.eyes) : [1, 1];
       const tints = eyeMode === 2 ? eyeTints(rig.eyes) : [null, null];
       if (form) {
-        // per eye: the tint, else its own color (sprite) or the iris color (mask), scaled by light
         const col = (k) =>
           tints[k] ? tints[k].map((c) => c / 255) : (eyeMode === 2 ? geo.colors[k] : rig.eyes.iris.map((c) => c / 255)).map((c) => Math.min(1, c * lights[k]));
         const size = eyeMode === 2 && rig.eyes.at ? rig.eyes.scale || 1 : 1;
-        gl.uniform3f(loc.uFormK, Math.max(0, fx.lid), clamp(fx.bend, [0, 1.3]), clamp(fx.cut, [0, 1.2]));
+        gl.uniform3f(loc.uFormK, clamp(fx.lid, [0, 1.35]), clamp(fx.bend, [-1.2, 1.3]), clamp(fx.cut, [-1.2, 1.2]));
+        gl.uniform3f(loc.uFormKR, clamp(lidR, [0, 1.35]), clamp(bendR, [-1.2, 1.3]), clamp(cutR, [-1.2, 1.2]));
         gl.uniform4fv(loc.uEyeL, geo.L);
         gl.uniform4fv(loc.uEyeR, geo.R);
         gl.uniform3fv(loc.uEyeColL, col(0));
@@ -1394,19 +1420,24 @@
       // Pass 1: depth only, from its solid part. Whatever folds behind the front of the
       // head when it turns is then hidden in pass 2.
       layer(av.tex, 0, eyes);
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthMask(true);
-      gl.depthFunc(gl.LESS);
-      gl.colorMask(false, false, false, false);
-      gl.uniform1f(loc.uCutoff, 0.5);
-      gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
-
-      // Pass 2: color with soft (antialiased) edges, no depth writes.
-      gl.colorMask(true, true, true, true);
-      gl.depthMask(false);
-      gl.depthFunc(gl.LEQUAL);
-      gl.uniform1f(loc.uCutoff, 0.002);
-      gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+      if (av.backTex) {
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        gl.uniform1f(loc.uCutoff, 0.002);
+        gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+      } else {
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthMask(true);
+        gl.depthFunc(gl.LESS);
+        gl.colorMask(false, false, false, false);
+        gl.uniform1f(loc.uCutoff, 0.5);
+        gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+        gl.colorMask(true, true, true, true);
+        gl.depthMask(false);
+        gl.depthFunc(gl.LEQUAL);
+        gl.uniform1f(loc.uCutoff, 0.002);
+        gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+      }
 
       // Front hair, floating in front of the head so it slides over the forehead / cheeks
       // when the head turns. Always on top.
@@ -1497,7 +1528,7 @@
   // Head (added to the pointer-following pose): yaw / pitch / roll in degrees (+roll = tilt
   // counter-clockwise), x / y offset in model units (1 = the avatar's width, +y = up), sy
   // squash (−0.05 = 5% lower; it gets a little wider to keep its volume).
-  const EYE_CHANNELS = new Set(['lid', 'bend', 'cut']);
+  const EYE_CHANNELS = new Set(['lid', 'bend', 'cut', 'lidR', 'bendR', 'cutR']);
   const BODY_CHANNELS = ['yaw', 'pitch', 'roll', 'x', 'y', 'sy'];
   const LAYERS = ['expr', 'action', 'blink']; // later ones win on the eyes
   const ACTION_MARGIN = 6; // degrees an action may take the head past headYaw / headPitch
@@ -1602,22 +1633,47 @@
 
   // Switching the held expression: through a blink when the eye shape changes (close,
   // swap while closed, open into the new one — hides the switch), else a direct morph.
-  function expressionClip(from, to) {
-    if (from.bend < 0.01 && to.bend === 0)
-      return {
-        tracks: {
-          lid: [[0, from.lid], [0.25, to.lid, 'out']],
-          cut: [[0, from.cut], [0.25, to.cut, 'out']],
-          bend: [[0, from.bend], [0.25, to.bend]],
-        },
-      };
+  function normExpr(e) {
     return {
-      tracks: {
-        lid: [[0, from.lid], [0.1, 0, 'in'], [0.28, to.lid, 'out']],
-        bend: [[0, from.bend], [0.1, 0, 'in'], [0.28, to.bend, to.bend > 0 ? 'outBack' : 'out']],
-        cut: [[0, from.cut], [0.1, from.cut], [0.11, to.cut, 'linear']],
-      },
+      lid: e.lid ?? 1,
+      bend: e.bend ?? 0,
+      cut: e.cut ?? 0,
+      lidR: e.lidR ?? e.lid ?? 1,
+      bendR: e.bendR ?? e.bend ?? 0,
+      cutR: e.cutR ?? e.cut ?? 0,
+      yaw: e.yaw ?? 0,
+      pitch: e.pitch ?? 0,
+      roll: e.roll ?? 0,
+      x: e.x ?? 0,
+      y: e.y ?? 0,
+      sy: e.sy ?? 0,
     };
+  }
+
+  function expressionClip(fromRaw, toRaw) {
+    const f = normExpr(fromRaw);
+    const t = normExpr(toRaw);
+    const tracks = {};
+    const bendActive = Math.abs(f.bend) >= 0.01 || Math.abs(t.bend) >= 0.01 || Math.abs(f.bendR) >= 0.01 || Math.abs(t.bendR) >= 0.01;
+    if (!bendActive) {
+      tracks.lid = [[0, f.lid], [0.25, t.lid, 'out']];
+      tracks.cut = [[0, f.cut], [0.25, t.cut, 'out']];
+      tracks.bend = [[0, f.bend], [0.25, t.bend]];
+      tracks.lidR = [[0, f.lidR], [0.25, t.lidR, 'out']];
+      tracks.cutR = [[0, f.cutR], [0.25, t.cutR, 'out']];
+      tracks.bendR = [[0, f.bendR], [0.25, t.bendR]];
+    } else {
+      tracks.lid = [[0, f.lid], [0.1, Math.min(f.lid, t.lid) < 0.1 ? 0 : f.lid, 'in'], [0.28, t.lid, 'out']];
+      tracks.bend = [[0, f.bend], [0.1, 0, 'in'], [0.28, t.bend, Math.abs(t.bend) > 0 ? 'outBack' : 'out']];
+      tracks.cut = [[0, f.cut], [0.1, f.cut], [0.11, t.cut, 'linear']];
+      tracks.lidR = [[0, f.lidR], [0.1, Math.min(f.lidR, t.lidR) < 0.1 ? 0 : f.lidR, 'in'], [0.28, t.lidR, 'out']];
+      tracks.bendR = [[0, f.bendR], [0.1, 0, 'in'], [0.28, t.bendR, Math.abs(t.bendR) > 0 ? 'outBack' : 'out']];
+      tracks.cutR = [[0, f.cutR], [0.1, f.cutR], [0.11, t.cutR, 'linear']];
+    }
+    for (const ch of BODY_CHANNELS) {
+      if (f[ch] !== t[ch]) tracks[ch] = [[0, f[ch] - t[ch]], [0.32, 0, 'out']];
+    }
+    return { tracks };
   }
 
   // ---------------------------------------------------------------------------
@@ -1979,7 +2035,7 @@
       const clip = typeof what === 'string' ? CLIPS[what] : what;
       if (!clip?.tracks) return Promise.reject(new Error(`bot-avatar: unknown action "${what}"`));
       const layer = clip.layer === 'blink' ? 'blink' : 'action';
-      if (layer === 'blink' && this.fx.lid < 0.5) return Promise.resolve(); // eyes are shut already (^ ^)
+      if (layer === 'blink' && (this.fx.lid < 0.5 || (this.fx.lidR ?? this.fx.lid) < 0.5)) return Promise.resolve(); // eyes are shut already (^ ^)
       return new Promise((done) => {
         const old = this.layers[layer];
         if (old) {
@@ -2033,13 +2089,18 @@
 
     // Every channel's value right now: the expression, then the clips layered on top.
     computeFx(layers = LAYERS) {
-      const fx = { ...this.expr, yaw: 0, pitch: 0, roll: 0, x: 0, y: 0, sy: 0 };
+      const fx = normExpr(this.expr);
       const apply = (c) => {
-        for (const ch in c.clip.tracks) {
-          const keys = c.clip.tracks[ch];
+        const tr = c.clip.tracks;
+        for (const ch in tr) {
+          const keys = tr[ch];
           if (EYE_CHANNELS.has(ch)) fx[ch] = sampleTrack(keys, c.t, fx[ch], c.from[ch]);
           else if (ch in fx) fx[ch] += sampleTrack(keys, c.t, 0, 0);
         }
+        // Mirror single-eye built-in clips (blink, happy, angry) to right eye if right track omitted
+        if (tr.lid && !tr.lidR) fx.lidR = sampleTrack(tr.lid, c.t, fx.lidR, c.from.lidR ?? c.from.lid);
+        if (tr.bend && !tr.bendR) fx.bendR = sampleTrack(tr.bend, c.t, fx.bendR, c.from.bendR ?? c.from.bend);
+        if (tr.cut && !tr.cutR) fx.cutR = sampleTrack(tr.cut, c.t, fx.cutR, c.from.cutR ?? c.from.cut);
       };
       for (const name of layers) {
         const c = this.layers[name];

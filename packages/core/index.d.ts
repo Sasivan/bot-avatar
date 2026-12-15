@@ -27,17 +27,17 @@ export interface AvatarPack {
 export type AvatarTrack = 'hover' | 'page';
 
 /** Held expressions (the built-in ones; more can be added to BotAvatar.expressions). */
-export type AvatarExpression = 'neutral' | 'happy' | 'angry';
+export type AvatarExpression = 'neutral' | 'happy' | 'angry' | (string & {});
 
 /** Built-in actions for el.play() (more can be added to BotAvatar.clips). */
-export type AvatarAction = 'blink' | 'nod' | 'shake' | 'happy' | 'angry';
+export type AvatarAction = 'blink' | 'nod' | 'shake' | 'happy' | 'angry' | (string & {});
 
 /**
  * What a clip animates. Eyes (absolute): lid 1 open → 0 closed, bend 0 → 1 (closed line → ^),
  * cut 0 → 1 (angry slant). Head (added to the pointer-following pose): yaw / pitch / roll in
  * degrees, x / y offset (1 = the avatar's width, +y up), sy squash (−0.05 = 5% lower).
  */
-export type AvatarChannel = 'lid' | 'bend' | 'cut' | 'yaw' | 'pitch' | 'roll' | 'x' | 'y' | 'sy';
+export type AvatarChannel = 'lid' | 'bend' | 'cut' | 'lidR' | 'bendR' | 'cutR' | 'yaw' | 'pitch' | 'roll' | 'x' | 'y' | 'sy';
 
 /** Easing of the segment that ends at a key: a name or cubic-bezier [x1, y1, x2, y2]. */
 export type AvatarEase = 'linear' | 'in' | 'out' | 'inOut' | 'outBack' | [number, number, number, number];
@@ -90,7 +90,7 @@ export interface BotAvatarStatic {
   /** Actions for el.play(name); add your own. */
   readonly clips: Record<string, AvatarClip>;
   /** Expressions for el.expression; add your own, e.g. { lid: 0.35, bend: 0, cut: 0 }. */
-  readonly expressions: Record<string, { lid: number; bend: number; cut: number }>;
+  readonly expressions: Record<string, { lid: number; bend: number; cut: number; lidR?: number; bendR?: number; cutR?: number; yaw?: number; pitch?: number; roll?: number; x?: number; y?: number; sy?: number }>;
 }
 
 declare global {
