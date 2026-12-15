@@ -16,6 +16,12 @@ import kafkaUrl from '../../../../avatars/kafka.json?url';
 import nanallyUrl from '../../../../avatars/nanally.json?url';
 import cinderellaUrl from '../../../../avatars/cinderella.json?url';
 import laevatainUrl from '../../../../avatars/laevatain.json?url';
+import minatoUrl from '../../../../avatars/minato.json?url';
+import itachiUrl from '../../../../avatars/itachi.json?url';
+import luffyUrl from '../../../../avatars/luffy.json?url';
+import zoroUrl from '../../../../avatars/zoro.json?url';
+import gojoUrl from '../../../../avatars/gojo.json?url';
+import megumiUrl from '../../../../avatars/megumi.json?url';
 
 export interface DemoAvatar {
   id: string;
@@ -33,6 +39,12 @@ export const kafka = { pack: kafkaUrl };
 export const nanally = { pack: nanallyUrl };
 export const cinderella = { pack: cinderellaUrl };
 export const laevatain = { pack: laevatainUrl };
+export const minato = { pack: minatoUrl };
+export const itachi = { pack: itachiUrl };
+export const luffy = { pack: luffyUrl };
+export const zoro = { pack: zoroUrl };
+export const gojo = { pack: gojoUrl };
+export const megumi = { pack: megumiUrl };
 
 /** Every avatar: the built-in Rin, the example packs and the saved ones. */
 export const allAvatars = computed<DemoAvatar[]>(() => [
@@ -46,6 +58,12 @@ export const allAvatars = computed<DemoAvatar[]>(() => [
   { id: 'nanally', name: 'Nanally', bind: nanally },
   { id: 'cinderella', name: 'Cinderella', bind: cinderella },
   { id: 'laevatain', name: 'Laevatain', bind: laevatain },
+  { id: 'minato', name: 'Minato Namikaze', bind: minato },
+  { id: 'itachi', name: 'Itachi Uchiha', bind: itachi },
+  { id: 'luffy', name: 'Monkey D. Luffy', bind: luffy },
+  { id: 'zoro', name: 'Roronoa Zoro', bind: zoro },
+  { id: 'gojo', name: 'Satoru Gojo', bind: gojo },
+  { id: 'megumi', name: 'Megumi Fushiguro', bind: megumi },
   ...saved.value.map((r) => ({ id: r.id, name: r.name, bind: { pack: r.pack } })),
 ]);
 

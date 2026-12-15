@@ -76,6 +76,61 @@ export const V2_EXPRESSIONS = {
   blaze_shock:       { lid: 1.24, bend: 0,     cut: 0,     lidR: 1.24, bendR: 0,     cutR: 0,     pitch: -7, sy: 0.04 },
   smoldering_sad:    { lid: 0.78, bend: 0,     cut: -0.82, lidR: 0.78, bendR: 0,     cutR: -0.82, pitch: 9,  roll: -5 },
 
+  // #10 Minato Namikaze
+  flash_wink:        { lid: 1.04, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.92,  cutR: 0,     roll: -7, yaw: 7,   pitch: -3 },
+  hokage_warmth:     { lid: 0,    bend: -0.76, cut: 0,     lidR: 0,    bendR: -0.76, cutR: 0,     roll: 6,   pitch: 2 },
+  kunai_focus:       { lid: 0.62, bend: 0,     cut: 0.66,  lidR: 0.62, bendR: 0,     cutR: 0.66,  pitch: -4, yaw: -5 },
+  sage_calm:         { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 5 },
+  rasengan_awe:      { lid: 1.24, bend: 0,     cut: 0,     lidR: 1.24, bendR: 0,     cutR: 0,     pitch: -7, sy: 0.03 },
+  gentle_regret:     { lid: 0.78, bend: 0,     cut: -0.82, lidR: 0.78, bendR: 0,     cutR: -0.82, pitch: 9,  roll: -5 },
+  sheepish_grin:     { lid: 0,    bend: 0.62,  cut: 0,     lidR: 0.60, bendR: 0,     cutR: 0.55,  pitch: 6,  yaw: 8,  sy: -0.02 },
+
+  // #11 Itachi Uchiha
+  sharingan_glare:   { lid: 0.60, bend: 0,     cut: 0.70,  lidR: 0.60, bendR: 0,     cutR: 0.70,  pitch: -4, yaw: -6 },
+  crow_wink:         { lid: 1.02, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.82,  cutR: 0,     roll: 5,   yaw: -6, pitch: -2 },
+  dango_bliss:       { lid: 0,    bend: -0.72, cut: 0,     lidR: 0,    bendR: -0.72, cutR: 0,     roll: 5,   pitch: 3 },
+  tsukuyomi_calm:    { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 6 },
+  silent_sorrow:     { lid: 0.78, bend: 0,     cut: -0.85, lidR: 0.78, bendR: 0,     cutR: -0.85, pitch: 10, roll: -5 },
+  anbu_alert:        { lid: 1.22, bend: 0,     cut: 0,     lidR: 1.22, bendR: 0,     cutR: 0,     pitch: -6, sy: 0.03 },
+  forehead_poke:     { lid: 0.58, bend: 0,     cut: 0.32,  lidR: 0.74, bendR: 0,     cutR: 0.14,  yaw: 7,   roll: -4 },
+
+  // #12 Monkey D. Luffy
+  meat_sparkle:      { lid: 1.26, bend: 0,     cut: 0,     lidR: 1.26, bendR: 0,     cutR: 0,     pitch: -8, sy: 0.04 },
+  captain_wink:      { lid: 1.05, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.96,  cutR: 0,     roll: -9, yaw: 8,   pitch: -4 },
+  feast_bliss:       { lid: 0,    bend: -0.82, cut: 0,     lidR: 0,    bendR: -0.82, cutR: 0,     roll: 7,   pitch: -2 },
+  deck_nap:          { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 9,  roll: 6 },
+  gear_glare:        { lid: 0.60, bend: 0,     cut: 0.72,  lidR: 0.60, bendR: 0,     cutR: 0.72,  pitch: -5, yaw: -5 },
+  crew_pout:         { lid: 0.76, bend: 0,     cut: -0.82, lidR: 0.76, bendR: 0,     cutR: -0.82, pitch: 9,  roll: -5 },
+  gomu_pinch:        { lid: 0,    bend: 0.64,  cut: 0,     lidR: 0.58, bendR: 0,     cutR: 0.65,  pitch: 7,  yaw: 9,  sy: -0.03 },
+
+  // #13 Roronoa Zoro
+  santoryu_glare:    { lid: 0.60, bend: 0,     cut: 0.72,  lidR: 0.60, bendR: 0,     cutR: 0.72,  pitch: -5, yaw: -6 },
+  scar_wink:         { lid: 1.02, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.80,  cutR: 0,     roll: -5, yaw: 7,   pitch: -2 },
+  sake_nap:          { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 9,  roll: 7 },
+  booze_bliss:       { lid: 0,    bend: -0.72, cut: 0,     lidR: 0,    bendR: -0.72, cutR: 0,     roll: -6,  pitch: 2 },
+  lost_confusion:    { lid: 1.22, bend: 0,     cut: 0,     lidR: 1.22, bendR: 0,     cutR: 0,     pitch: -6, roll: 8 },
+  smug_challenge:    { lid: 0.56, bend: 0,     cut: 0.46,  lidR: 0.72, bendR: 0,     cutR: 0.18,  yaw: 9,   roll: -5 },
+  honor_solemn:      { lid: 0.78, bend: 0,     cut: -0.80, lidR: 0.78, bendR: 0,     cutR: -0.80, pitch: 8,  roll: -4 },
+
+  // #14 Satoru Gojo
+  six_eyes_wink:     { lid: 1.06, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.96,  cutR: 0,     roll: -8, yaw: 8,   pitch: -4 },
+  cocky_smirk:       { lid: 0.56, bend: 0,     cut: 0.44,  lidR: 0.76, bendR: 0,     cutR: 0.14,  yaw: -10,  roll: 7 },
+  sweet_bliss:       { lid: 0,    bend: -0.78, cut: 0,     lidR: 0,    bendR: -0.78, cutR: 0,     roll: 7,   pitch: -2 },
+  limitless_awe:     { lid: 1.26, bend: 0,     cut: 0,     lidR: 1.26, bendR: 0,     cutR: 0,     pitch: -8, sy: 0.04 },
+  hollow_glare:      { lid: 0.60, bend: 0,     cut: 0.70,  lidR: 0.60, bendR: 0,     cutR: 0.70,  pitch: -5, yaw: 5 },
+  blindfold_nap:     { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 6,  roll: -4 },
+  dramatic_whine:    { lid: 0.76, bend: 0,     cut: -0.82, lidR: 0.76, bendR: 0,     cutR: -0.82, pitch: 9,  roll: -6 },
+
+  // #15 Megumi Fushiguro
+  shadow_glare:      { lid: 0.60, bend: 0,     cut: 0.70,  lidR: 0.60, bendR: 0,     cutR: 0.70,  pitch: -4, yaw: -5 },
+  stoic_wink:        { lid: 1.02, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.82,  cutR: 0,     roll: -5, yaw: 6,   pitch: -2 },
+  hound_calm:        { lid: 0,    bend: -0.70, cut: 0,     lidR: 0,    bendR: -0.70, cutR: 0,     roll: 5,   pitch: 3 },
+  zen_rest:          { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 7 },
+  domain_shock:      { lid: 1.22, bend: 0,     cut: 0,     lidR: 1.22, bendR: 0,     cutR: 0,     pitch: -6, sy: 0.03 },
+  burden_sad:        { lid: 0.78, bend: 0,     cut: -0.84, lidR: 0.78, bendR: 0,     cutR: -0.84, pitch: 10, roll: -5 },
+  deadpan_sigh:      { lid: 0.50, bend: 0,     cut: 0.16,  lidR: 0.50, bendR: 0,     cutR: 0.16,  pitch: 5,  yaw: -6 },
+
+
 } as const;
 
 export const V2_CLIPS = {
@@ -506,6 +561,322 @@ export const V2_CLIPS = {
       bendR: [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
     },
   },
+  // Minato Namikaze
+  thunder_flash: {
+    tracks: {
+      lid:   [[0, 'from'], [0.08, 0, 'in'], [1.15, 0], [1.4, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.08, 0, 'in'], [1.15, 0], [1.4, 'base', 'out']],
+      bend:  [[0.06, 'from'], [0.18, 0.96, 'outBack'], [1.1, 0.96], [1.4, 'base', 'in']],
+      bendR: [[0.06, 'from'], [0.18, 0.96, 'outBack'], [1.1, 0.96], [1.4, 'base', 'in']],
+      y:     [[0.08, 0], [0.22, 0.045, 'out'], [0.36, 0], [0.5, 0.045, 'out'], [0.64, 0], [0.85, 0]],
+      sy:    [[0.08, -0.04], [0.22, 0.04], [0.36, -0.04], [0.5, 0.04], [0.7, 0]],
+      roll:  [[0.06, 0], [0.28, 7], [0.64, -7], [1.0, 4], [1.4, 0]],
+      pitch: [[0, 0], [0.24, -5], [1.1, -5], [1.4, 0]],
+    },
+  },
+  hokage_wink: {
+    tracks: {
+      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
+      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
+      yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
+      pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
+    },
+  },
+  kunai_lock: {
+    tracks: {
+      lid:   [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      cut:   [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      cutR:  [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      pitch: [[0, 0], [0.26, -5, 'out'], [1.1, -5], [1.45, 0]],
+      yaw:   [[0, 0], [0.26, -7, 'out'], [1.1, -7], [1.45, 0]],
+      sy:    [[0, 0], [0.22, -0.03], [1.1, -0.03], [1.45, 0]],
+    },
+  },
+  rasengan_gaze: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      pitch: [[0, 0], [0.35, -8, 'out'], [1.1, -8], [1.45, 0]],
+      yaw:   [[0, 0], [0.35, 7, 'out'], [1.1, 7], [1.45, 0]],
+      roll:  [[0, 0], [0.35, 6, 'out'], [1.1, 6], [1.45, 0]],
+    },
+  },
+  leaf_bow: {
+    tracks: {
+      pitch: [[0, 0], [0.4, 15, 'out'], [1.0, 15], [1.45, 0, 'inOut']],
+      y:     [[0, 0], [0.4, -0.026, 'out'], [1.0, -0.026], [1.45, 0]],
+      lid:   [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      lidR:  [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      bend:  [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+      bendR: [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+    },
+  },
+  // Itachi Uchiha
+  crow_drift: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      bend:  [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      bendR: [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      roll:  [[0, 0], [0.45, 9, 'inOut'], [1.05, -9, 'inOut'], [1.65, 0]],
+      yaw:   [[0, 0], [0.45, 6, 'inOut'], [1.05, -6, 'inOut'], [1.65, 0]],
+      pitch: [[0, 0], [0.4, 3, 'out'], [1.25, 3], [1.65, 0]],
+    },
+  },
+  sharingan_lock: {
+    tracks: {
+      lid:   [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      cut:   [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      cutR:  [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      pitch: [[0, 0], [0.26, -5, 'out'], [1.1, -5], [1.45, 0]],
+      yaw:   [[0, 0], [0.26, -7, 'out'], [1.1, -7], [1.45, 0]],
+      sy:    [[0, 0], [0.22, -0.03], [1.1, -0.03], [1.45, 0]],
+    },
+  },
+  genjutsu_wink: {
+    tracks: {
+      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
+      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
+      yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
+      pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
+    },
+  },
+  anbu_focus: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      pitch: [[0, 0], [0.35, -8, 'out'], [1.1, -8], [1.45, 0]],
+      yaw:   [[0, 0], [0.35, 7, 'out'], [1.1, 7], [1.45, 0]],
+      roll:  [[0, 0], [0.35, 6, 'out'], [1.1, 6], [1.45, 0]],
+    },
+  },
+  uchiha_bow: {
+    tracks: {
+      pitch: [[0, 0], [0.4, 15, 'out'], [1.0, 15], [1.45, 0, 'inOut']],
+      y:     [[0, 0], [0.4, -0.026, 'out'], [1.0, -0.026], [1.45, 0]],
+      lid:   [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      lidR:  [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      bend:  [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+      bendR: [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+    },
+  },
+  // Monkey D. Luffy
+  gomu_bounce: {
+    tracks: {
+      lid:   [[0, 'from'], [0.08, 0, 'in'], [1.15, 0], [1.4, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.08, 0, 'in'], [1.15, 0], [1.4, 'base', 'out']],
+      bend:  [[0.06, 'from'], [0.18, 0.96, 'outBack'], [1.1, 0.96], [1.4, 'base', 'in']],
+      bendR: [[0.06, 'from'], [0.18, 0.96, 'outBack'], [1.1, 0.96], [1.4, 'base', 'in']],
+      y:     [[0.08, 0], [0.22, 0.045, 'out'], [0.36, 0], [0.5, 0.045, 'out'], [0.64, 0], [0.85, 0]],
+      sy:    [[0.08, -0.04], [0.22, 0.04], [0.36, -0.04], [0.5, 0.04], [0.7, 0]],
+      roll:  [[0.06, 0], [0.28, 7], [0.64, -7], [1.0, 4], [1.4, 0]],
+      pitch: [[0, 0], [0.24, -5], [1.1, -5], [1.4, 0]],
+    },
+  },
+  captain_grin: {
+    tracks: {
+      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
+      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
+      yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
+      pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
+    },
+  },
+  gear_stare: {
+    tracks: {
+      lid:   [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      cut:   [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      cutR:  [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      pitch: [[0, 0], [0.26, -5, 'out'], [1.1, -5], [1.45, 0]],
+      yaw:   [[0, 0], [0.26, -7, 'out'], [1.1, -7], [1.45, 0]],
+      sy:    [[0, 0], [0.22, -0.03], [1.1, -0.03], [1.45, 0]],
+    },
+  },
+  grandline_gaze: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      pitch: [[0, 0], [0.35, -8, 'out'], [1.1, -8], [1.45, 0]],
+      yaw:   [[0, 0], [0.35, 7, 'out'], [1.1, 7], [1.45, 0]],
+      roll:  [[0, 0], [0.35, 6, 'out'], [1.1, 6], [1.45, 0]],
+    },
+  },
+  strawhat_bow: {
+    tracks: {
+      pitch: [[0, 0], [0.4, 15, 'out'], [1.0, 15], [1.45, 0, 'inOut']],
+      y:     [[0, 0], [0.4, -0.026, 'out'], [1.0, -0.026], [1.45, 0]],
+      lid:   [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      lidR:  [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      bend:  [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+      bendR: [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+    },
+  },
+  // Roronoa Zoro
+  santoryu_stance: {
+    tracks: {
+      lid:   [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      cut:   [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      cutR:  [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      pitch: [[0, 0], [0.26, -5, 'out'], [1.1, -5], [1.45, 0]],
+      yaw:   [[0, 0], [0.26, -7, 'out'], [1.1, -7], [1.45, 0]],
+      sy:    [[0, 0], [0.22, -0.03], [1.1, -0.03], [1.45, 0]],
+    },
+  },
+  sake_sway: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      bend:  [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      bendR: [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      roll:  [[0, 0], [0.45, 9, 'inOut'], [1.05, -9, 'inOut'], [1.65, 0]],
+      yaw:   [[0, 0], [0.45, 6, 'inOut'], [1.05, -6, 'inOut'], [1.65, 0]],
+      pitch: [[0, 0], [0.4, 3, 'out'], [1.25, 3], [1.65, 0]],
+    },
+  },
+  scar_smirk: {
+    tracks: {
+      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
+      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
+      yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
+      pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
+    },
+  },
+  lost_look: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      pitch: [[0, 0], [0.35, -8, 'out'], [1.1, -8], [1.45, 0]],
+      yaw:   [[0, 0], [0.35, 7, 'out'], [1.1, 7], [1.45, 0]],
+      roll:  [[0, 0], [0.35, 6, 'out'], [1.1, 6], [1.45, 0]],
+    },
+  },
+  swordsman_nod: {
+    tracks: {
+      pitch: [[0, 0], [0.4, 15, 'out'], [1.0, 15], [1.45, 0, 'inOut']],
+      y:     [[0, 0], [0.4, -0.026, 'out'], [1.0, -0.026], [1.45, 0]],
+      lid:   [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      lidR:  [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      bend:  [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+      bendR: [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+    },
+  },
+  // Satoru Gojo
+  limitless_hop: {
+    tracks: {
+      lid:   [[0, 'from'], [0.08, 0, 'in'], [1.15, 0], [1.4, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.08, 0, 'in'], [1.15, 0], [1.4, 'base', 'out']],
+      bend:  [[0.06, 'from'], [0.18, 0.96, 'outBack'], [1.1, 0.96], [1.4, 'base', 'in']],
+      bendR: [[0.06, 'from'], [0.18, 0.96, 'outBack'], [1.1, 0.96], [1.4, 'base', 'in']],
+      y:     [[0.08, 0], [0.22, 0.045, 'out'], [0.36, 0], [0.5, 0.045, 'out'], [0.64, 0], [0.85, 0]],
+      sy:    [[0.08, -0.04], [0.22, 0.04], [0.36, -0.04], [0.5, 0.04], [0.7, 0]],
+      roll:  [[0.06, 0], [0.28, 7], [0.64, -7], [1.0, 4], [1.4, 0]],
+      pitch: [[0, 0], [0.24, -5], [1.1, -5], [1.4, 0]],
+    },
+  },
+  infinity_wink: {
+    tracks: {
+      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
+      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
+      yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
+      pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
+    },
+  },
+  hollow_focus: {
+    tracks: {
+      lid:   [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      cut:   [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      cutR:  [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      pitch: [[0, 0], [0.26, -5, 'out'], [1.1, -5], [1.45, 0]],
+      yaw:   [[0, 0], [0.26, -7, 'out'], [1.1, -7], [1.45, 0]],
+      sy:    [[0, 0], [0.22, -0.03], [1.1, -0.03], [1.45, 0]],
+    },
+  },
+  six_eyes_scan: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      pitch: [[0, 0], [0.35, -8, 'out'], [1.1, -8], [1.45, 0]],
+      yaw:   [[0, 0], [0.35, 7, 'out'], [1.1, 7], [1.45, 0]],
+      roll:  [[0, 0], [0.35, 6, 'out'], [1.1, 6], [1.45, 0]],
+    },
+  },
+  sensei_sway: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      bend:  [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      bendR: [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      roll:  [[0, 0], [0.45, 9, 'inOut'], [1.05, -9, 'inOut'], [1.65, 0]],
+      yaw:   [[0, 0], [0.45, 6, 'inOut'], [1.05, -6, 'inOut'], [1.65, 0]],
+      pitch: [[0, 0], [0.4, 3, 'out'], [1.25, 3], [1.65, 0]],
+    },
+  },
+  // Megumi Fushiguro
+  shadow_summon: {
+    tracks: {
+      lid:   [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.16, 0.60, 'out'], [1.15, 0.60], [1.45, 'base']],
+      cut:   [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      cutR:  [[0, 'from'], [0.18, 0.70, 'out'], [1.15, 0.70], [1.45, 'base']],
+      pitch: [[0, 0], [0.26, -5, 'out'], [1.1, -5], [1.45, 0]],
+      yaw:   [[0, 0], [0.26, -7, 'out'], [1.1, -7], [1.45, 0]],
+      sy:    [[0, 0], [0.22, -0.03], [1.1, -0.03], [1.45, 0]],
+    },
+  },
+  nue_gaze: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      lidR:  [[0, 'from'], [0.18, 1.22, 'outBack'], [1.15, 1.22], [1.45, 'base']],
+      pitch: [[0, 0], [0.35, -8, 'out'], [1.1, -8], [1.45, 0]],
+      yaw:   [[0, 0], [0.35, 7, 'out'], [1.1, 7], [1.45, 0]],
+      roll:  [[0, 0], [0.35, 6, 'out'], [1.1, 6], [1.45, 0]],
+    },
+  },
+  stoic_sway: {
+    tracks: {
+      lid:   [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      lidR:  [[0, 'from'], [0.18, 0, 'in'], [1.35, 0], [1.65, 'base', 'out']],
+      bend:  [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      bendR: [[0.12, 'from'], [0.28, -0.74, 'out'], [1.3, -0.74], [1.65, 'base', 'in']],
+      roll:  [[0, 0], [0.45, 9, 'inOut'], [1.05, -9, 'inOut'], [1.65, 0]],
+      yaw:   [[0, 0], [0.45, 6, 'inOut'], [1.05, -6, 'inOut'], [1.65, 0]],
+      pitch: [[0, 0], [0.4, 3, 'out'], [1.25, 3], [1.65, 0]],
+    },
+  },
+  hound_wink: {
+    tracks: {
+      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
+      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
+      yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
+      pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
+    },
+  },
+  sorcerer_bow: {
+    tracks: {
+      pitch: [[0, 0], [0.4, 15, 'out'], [1.0, 15], [1.45, 0, 'inOut']],
+      y:     [[0, 0], [0.4, -0.026, 'out'], [1.0, -0.026], [1.45, 0]],
+      lid:   [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      lidR:  [[0.1, 'from'], [0.26, 0, 'in'], [1.05, 0], [1.4, 'base', 'out']],
+      bend:  [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+      bendR: [[0.1, 'from'], [0.3, 0.55, 'out'], [1.05, 0.55], [1.4, 'base', 'in']],
+    },
+  },
 };
 
 export function registerAllV2ExpressionsAndActions() {
@@ -739,6 +1110,168 @@ export const LAEVATAIN_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]
   ],
 };
 
+export const MINATO_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
+  expressions: [
+    { value: 'neutral' as AvatarExpression, label: 'Neutral' },
+    { value: 'happy' as AvatarExpression, label: 'Happy' },
+    { value: 'angry' as AvatarExpression, label: 'Angry' },
+    { value: 'flash_wink' as AvatarExpression, label: 'Flash Wink' },
+    { value: 'hokage_warmth' as AvatarExpression, label: 'Hokage Warmth' },
+    { value: 'kunai_focus' as AvatarExpression, label: 'Kunai Focus' },
+    { value: 'sage_calm' as AvatarExpression, label: 'Sage Calm' },
+    { value: 'rasengan_awe' as AvatarExpression, label: 'Rasengan Awe' },
+    { value: 'gentle_regret' as AvatarExpression, label: 'Gentle Regret' },
+    { value: 'sheepish_grin' as AvatarExpression, label: 'Sheepish Grin' },
+  ],
+  actions: [
+    { value: 'blink' as AvatarAction, label: 'Blink' },
+    { value: 'nod' as AvatarAction, label: 'Nod' },
+    { value: 'shake' as AvatarAction, label: 'Shake' },
+    { value: 'happy' as AvatarAction, label: 'Happy' },
+    { value: 'angry' as AvatarAction, label: 'Angry' },
+    { value: 'thunder_flash' as AvatarAction, label: 'Thunder Flash' },
+    { value: 'hokage_wink' as AvatarAction, label: 'Hokage Wink' },
+    { value: 'kunai_lock' as AvatarAction, label: 'Kunai Lock' },
+    { value: 'rasengan_gaze' as AvatarAction, label: 'Rasengan Gaze' },
+    { value: 'leaf_bow' as AvatarAction, label: 'Leaf Bow' },
+  ],
+};
+
+export const ITACHI_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
+  expressions: [
+    { value: 'neutral' as AvatarExpression, label: 'Neutral' },
+    { value: 'happy' as AvatarExpression, label: 'Happy' },
+    { value: 'angry' as AvatarExpression, label: 'Angry' },
+    { value: 'sharingan_glare' as AvatarExpression, label: 'Sharingan Glare' },
+    { value: 'crow_wink' as AvatarExpression, label: 'Crow Wink' },
+    { value: 'dango_bliss' as AvatarExpression, label: 'Dango Bliss' },
+    { value: 'tsukuyomi_calm' as AvatarExpression, label: 'Tsukuyomi Calm' },
+    { value: 'silent_sorrow' as AvatarExpression, label: 'Silent Sorrow' },
+    { value: 'anbu_alert' as AvatarExpression, label: 'ANBU Alert' },
+    { value: 'forehead_poke' as AvatarExpression, label: 'Forehead Poke' },
+  ],
+  actions: [
+    { value: 'blink' as AvatarAction, label: 'Blink' },
+    { value: 'nod' as AvatarAction, label: 'Nod' },
+    { value: 'shake' as AvatarAction, label: 'Shake' },
+    { value: 'happy' as AvatarAction, label: 'Happy' },
+    { value: 'angry' as AvatarAction, label: 'Angry' },
+    { value: 'crow_drift' as AvatarAction, label: 'Crow Drift' },
+    { value: 'sharingan_lock' as AvatarAction, label: 'Sharingan Lock' },
+    { value: 'genjutsu_wink' as AvatarAction, label: 'Genjutsu Wink' },
+    { value: 'anbu_focus' as AvatarAction, label: 'Anbu Focus' },
+    { value: 'uchiha_bow' as AvatarAction, label: 'Uchiha Bow' },
+  ],
+};
+
+export const LUFFY_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
+  expressions: [
+    { value: 'neutral' as AvatarExpression, label: 'Neutral' },
+    { value: 'happy' as AvatarExpression, label: 'Happy' },
+    { value: 'angry' as AvatarExpression, label: 'Angry' },
+    { value: 'meat_sparkle' as AvatarExpression, label: 'Meat Sparkle' },
+    { value: 'captain_wink' as AvatarExpression, label: 'Captain Wink' },
+    { value: 'feast_bliss' as AvatarExpression, label: 'Feast Bliss' },
+    { value: 'deck_nap' as AvatarExpression, label: 'Deck Nap' },
+    { value: 'gear_glare' as AvatarExpression, label: 'Gear Glare' },
+    { value: 'crew_pout' as AvatarExpression, label: 'Crew Pout' },
+    { value: 'gomu_pinch' as AvatarExpression, label: 'Gomu Pinch' },
+  ],
+  actions: [
+    { value: 'blink' as AvatarAction, label: 'Blink' },
+    { value: 'nod' as AvatarAction, label: 'Nod' },
+    { value: 'shake' as AvatarAction, label: 'Shake' },
+    { value: 'happy' as AvatarAction, label: 'Happy' },
+    { value: 'angry' as AvatarAction, label: 'Angry' },
+    { value: 'gomu_bounce' as AvatarAction, label: 'Gomu Bounce' },
+    { value: 'captain_grin' as AvatarAction, label: 'Captain Grin' },
+    { value: 'gear_stare' as AvatarAction, label: 'Gear Stare' },
+    { value: 'grandline_gaze' as AvatarAction, label: 'Grandline Gaze' },
+    { value: 'strawhat_bow' as AvatarAction, label: 'Strawhat Bow' },
+  ],
+};
+
+export const ZORO_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
+  expressions: [
+    { value: 'neutral' as AvatarExpression, label: 'Neutral' },
+    { value: 'happy' as AvatarExpression, label: 'Happy' },
+    { value: 'angry' as AvatarExpression, label: 'Angry' },
+    { value: 'santoryu_glare' as AvatarExpression, label: 'Santoryu Glare' },
+    { value: 'scar_wink' as AvatarExpression, label: 'Scar Wink' },
+    { value: 'sake_nap' as AvatarExpression, label: 'Sake Nap' },
+    { value: 'booze_bliss' as AvatarExpression, label: 'Booze Bliss' },
+    { value: 'lost_confusion' as AvatarExpression, label: 'Lost Confusion' },
+    { value: 'smug_challenge' as AvatarExpression, label: 'Smug Challenge' },
+    { value: 'honor_solemn' as AvatarExpression, label: 'Honor Solemn' },
+  ],
+  actions: [
+    { value: 'blink' as AvatarAction, label: 'Blink' },
+    { value: 'nod' as AvatarAction, label: 'Nod' },
+    { value: 'shake' as AvatarAction, label: 'Shake' },
+    { value: 'happy' as AvatarAction, label: 'Happy' },
+    { value: 'angry' as AvatarAction, label: 'Angry' },
+    { value: 'santoryu_stance' as AvatarAction, label: 'Santoryu Stance' },
+    { value: 'sake_sway' as AvatarAction, label: 'Sake Sway' },
+    { value: 'scar_smirk' as AvatarAction, label: 'Scar Smirk' },
+    { value: 'lost_look' as AvatarAction, label: 'Lost Look' },
+    { value: 'swordsman_nod' as AvatarAction, label: 'Swordsman Nod' },
+  ],
+};
+
+export const GOJO_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
+  expressions: [
+    { value: 'neutral' as AvatarExpression, label: 'Neutral' },
+    { value: 'happy' as AvatarExpression, label: 'Happy' },
+    { value: 'angry' as AvatarExpression, label: 'Angry' },
+    { value: 'six_eyes_wink' as AvatarExpression, label: 'Six Eyes Wink' },
+    { value: 'cocky_smirk' as AvatarExpression, label: 'Cocky Smirk' },
+    { value: 'sweet_bliss' as AvatarExpression, label: 'Sweet Bliss' },
+    { value: 'limitless_awe' as AvatarExpression, label: 'Limitless Awe' },
+    { value: 'hollow_glare' as AvatarExpression, label: 'Hollow Glare' },
+    { value: 'blindfold_nap' as AvatarExpression, label: 'Blindfold Nap' },
+    { value: 'dramatic_whine' as AvatarExpression, label: 'Dramatic Whine' },
+  ],
+  actions: [
+    { value: 'blink' as AvatarAction, label: 'Blink' },
+    { value: 'nod' as AvatarAction, label: 'Nod' },
+    { value: 'shake' as AvatarAction, label: 'Shake' },
+    { value: 'happy' as AvatarAction, label: 'Happy' },
+    { value: 'angry' as AvatarAction, label: 'Angry' },
+    { value: 'limitless_hop' as AvatarAction, label: 'Limitless Hop' },
+    { value: 'infinity_wink' as AvatarAction, label: 'Infinity Wink' },
+    { value: 'hollow_focus' as AvatarAction, label: 'Hollow Focus' },
+    { value: 'six_eyes_scan' as AvatarAction, label: 'Six Eyes Scan' },
+    { value: 'sensei_sway' as AvatarAction, label: 'Sensei Sway' },
+  ],
+};
+
+export const MEGUMI_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
+  expressions: [
+    { value: 'neutral' as AvatarExpression, label: 'Neutral' },
+    { value: 'happy' as AvatarExpression, label: 'Happy' },
+    { value: 'angry' as AvatarExpression, label: 'Angry' },
+    { value: 'shadow_glare' as AvatarExpression, label: 'Shadow Glare' },
+    { value: 'stoic_wink' as AvatarExpression, label: 'Stoic Wink' },
+    { value: 'hound_calm' as AvatarExpression, label: 'Hound Calm' },
+    { value: 'zen_rest' as AvatarExpression, label: 'Zen Rest' },
+    { value: 'domain_shock' as AvatarExpression, label: 'Domain Shock' },
+    { value: 'burden_sad' as AvatarExpression, label: 'Burden Sad' },
+    { value: 'deadpan_sigh' as AvatarExpression, label: 'Deadpan Sigh' },
+  ],
+  actions: [
+    { value: 'blink' as AvatarAction, label: 'Blink' },
+    { value: 'nod' as AvatarAction, label: 'Nod' },
+    { value: 'shake' as AvatarAction, label: 'Shake' },
+    { value: 'happy' as AvatarAction, label: 'Happy' },
+    { value: 'angry' as AvatarAction, label: 'Angry' },
+    { value: 'shadow_summon' as AvatarAction, label: 'Shadow Summon' },
+    { value: 'nue_gaze' as AvatarAction, label: 'Nue Gaze' },
+    { value: 'stoic_sway' as AvatarAction, label: 'Stoic Sway' },
+    { value: 'hound_wink' as AvatarAction, label: 'Hound Wink' },
+    { value: 'sorcerer_bow' as AvatarAction, label: 'Sorcerer Bow' },
+  ],
+};
+
 export const DEFAULT_CONTROLS: { expressions: ButtonOption<AvatarExpression>[]; actions: ButtonOption<AvatarAction>[] } = {
   expressions: [
     { value: 'neutral' as AvatarExpression, label: 'Neutral' },
@@ -763,5 +1296,11 @@ export function getAvatarControls(avatarId: string) {
   if (avatarId === 'nanally') return NANALLY_CONTROLS;
   if (avatarId === 'cinderella') return CINDERELLA_CONTROLS;
   if (avatarId === 'laevatain') return LAEVATAIN_CONTROLS;
+  if (avatarId === 'minato') return MINATO_CONTROLS;
+  if (avatarId === 'itachi') return ITACHI_CONTROLS;
+  if (avatarId === 'luffy') return LUFFY_CONTROLS;
+  if (avatarId === 'zoro') return ZORO_CONTROLS;
+  if (avatarId === 'gojo') return GOJO_CONTROLS;
+  if (avatarId === 'megumi') return MEGUMI_CONTROLS;
   return DEFAULT_CONTROLS;
 }
