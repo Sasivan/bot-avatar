@@ -103,14 +103,14 @@ export const V2_EXPRESSIONS = {
   crew_pout:         { lid: 0.76, bend: 0,     cut: -0.82, lidR: 0.76, bendR: 0,     cutR: -0.82, pitch: 9,  roll: -5 },
   gomu_pinch:        { lid: 0,    bend: 0.64,  cut: 0,     lidR: 0.58, bendR: 0,     cutR: 0.65,  pitch: 7,  yaw: 9,  sy: -0.03 },
 
-  // #13 Roronoa Zoro
-  santoryu_glare:    { lid: 0.60, bend: 0,     cut: 0.72,  lidR: 0.60, bendR: 0,     cutR: 0.72,  pitch: -5, yaw: -6 },
-  scar_wink:         { lid: 1.02, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.80,  cutR: 0,     roll: -5, yaw: 7,   pitch: -2 },
-  sake_nap:          { lid: 0,    bend: 0,     cut: 0,     lidR: 0,    bendR: 0,     cutR: 0,     pitch: 9,  roll: 7 },
-  booze_bliss:       { lid: 0,    bend: -0.72, cut: 0,     lidR: 0,    bendR: -0.72, cutR: 0,     roll: -6,  pitch: 2 },
-  lost_confusion:    { lid: 1.22, bend: 0,     cut: 0,     lidR: 1.22, bendR: 0,     cutR: 0,     pitch: -6, roll: 8 },
-  smug_challenge:    { lid: 0.56, bend: 0,     cut: 0.46,  lidR: 0.72, bendR: 0,     cutR: 0.18,  yaw: 9,   roll: -5 },
-  honor_solemn:      { lid: 0.78, bend: 0,     cut: -0.80, lidR: 0.78, bendR: 0,     cutR: -0.80, pitch: 8,  roll: -4 },
+  // #13 Roronoa Zoro (single active eye on left; right eye is permanently scarred/closed)
+  santoryu_glare:    { lid: 0.58, bend: 0,     cut: 0.78,  pitch: -5, yaw: -6 },
+  scar_wink:         { lid: 0,    bend: 0.82,  cut: 0,     roll: -6,  yaw: 7,   pitch: -2 },
+  sake_nap:          { lid: 0,    bend: 0,     cut: 0,     pitch: 9,  roll: 7 },
+  booze_bliss:       { lid: 0,    bend: -0.74, cut: 0,     roll: -6,  pitch: 2 },
+  lost_confusion:    { lid: 1.24, bend: 0,     cut: 0,     pitch: -6, roll: 8,  sy: 0.03 },
+  smug_challenge:    { lid: 0.54, bend: 0,     cut: 0.52,  yaw: 9,    roll: -5 },
+  honor_solemn:      { lid: 0.76, bend: 0,     cut: -0.82, pitch: 8,  roll: -4 },
 
   // #14 Satoru Gojo
   six_eyes_wink:     { lid: 1.06, bend: 0,     cut: 0,     lidR: 0,    bendR: 0.96,  cutR: 0,     roll: -8, yaw: 8,   pitch: -4 },
@@ -744,9 +744,8 @@ export const V2_CLIPS = {
   },
   scar_smirk: {
     tracks: {
-      lid:   [[0, 'from'], [0.14, 1.06, 'out'], [1.05, 1.06], [1.3, 'base']],
-      lidR:  [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
-      bendR: [[0.08, 'from'], [0.2, 0.92, 'outBack'], [1.0, 0.92], [1.3, 'base', 'in']],
+      lid:   [[0, 'from'], [0.12, 0, 'in'], [1.05, 0], [1.3, 'base', 'out']],
+      bend:  [[0.08, 'from'], [0.2, 0.88, 'outBack'], [1.0, 0.88], [1.3, 'base', 'in']],
       roll:  [[0, 0], [0.24, -9, 'outBack'], [1.0, -9], [1.3, 0]],
       yaw:   [[0, 0], [0.24, 8, 'out'], [1.0, 8], [1.3, 0]],
       pitch: [[0, 0], [0.24, -4, 'out'], [1.0, -4], [1.3, 0]],
