@@ -1,33 +1,95 @@
 <script setup lang="ts">
 import type { DemoAvatar } from '../../lib/avatars';
 
-/** Pick one of the demo avatars; each choice shows the avatar itself, small. */
-defineProps<{ avatars: DemoAvatar[]; label: string }>();
+/** Pick one of the demo avatars in a clean, borderless flat tile grid with Icon/Word support. */
+withDefaults(
+  defineProps<{
+    avatars: DemoAvatar[];
+    label: string;
+    wordMode?: boolean;
+  }>(),
+  {
+    wordMode: false,
+  },
+);
 const model = defineModel<string>({ required: true });
 </script>
 
 <template>
-  <div class="picker" role="radiogroup" :aria-label="label">
+  <div class="picker" :class="{ words: wordMode }" role="radiogroup" :aria-label="label">
     <button
-      v-for="a in avatars" :key="a.id" type="button" role="radio" :aria-checked="model === a.id"
-      :class="{ on: model === a.id }" data-bot-zone @click="model = a.id"
+      v-for="a in avatars"
+      :key="a.id"
+      type="button"
+      role="radio"
+      :aria-checked="model === a.id"
+      :aria-label="a.name"
+      :title="a.name"
+      class="avatar-tile"
+      :class="{ on: model === a.id }"
+      data-bot-zone
+      @click="model = a.id"
     >
-      <BotAvatar v-bind="a.bind" />
-      <span>{{ a.name }}</span>
+      <BotAvatar v-bind="a.bind" class="tile-avatar" :class="{ compact: wordMode }" />
+      <span v-if="wordMode" class="tile-word">{{ a.name }}</span>
     </button>
   </div>
 </template>
 
 <style scoped>
-.picker { display: flex; flex-wrap: wrap; gap: 8px; }
-button {
-  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; max-width: 180px;
-  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-2);
-  font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+  width: 100%;
 }
-button:hover { border-color: var(--border-strong); color: var(--text); }
-button.on { border-color: var(--brand); background: var(--brand-soft); color: var(--text); }
-button :deep(bot-avatar) { width: 28px; flex: none; }
-span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker.words {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+}
+.avatar-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+.picker.words .avatar-tile {
+  justify-content: flex-start;
+  padding: 0 10px 0 7px;
+  height: 42px;
+}
+.avatar-tile:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.avatar-tile:active {
+  transform: scale(0.97);
+}
+.avatar-tile.on {
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface-2));
+  color: var(--brand-text);
+}
+.tile-avatar {
+  width: 30px;
+  flex: none;
+}
+.tile-avatar.compact {
+  width: 26px;
+}
+.tile-word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
 </style>

@@ -5,15 +5,15 @@
   "type": "module",
   "description": "The bot-avatar playground: a demo page, and the maker that turns two pictures into an avatar.",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 3000 --host 0.0.0.0",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@bot-avatar/core": "workspace:*",
-    "@bot-avatar/maker": "workspace:*",
-    "@bot-avatar/vue": "workspace:*",
+    "@bot-avatar/core": "*",
+    "@bot-avatar/maker": "*",
+    "@bot-avatar/vue": "*",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0"
   },

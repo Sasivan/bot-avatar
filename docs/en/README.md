@@ -9,3 +9,4 @@
 - [Rig reference](rig.md): every tuning parameter.
 - [Development](development.md): repo layout, scripts, asset regeneration and check tools.
 - [Pitfalls and lessons](pitfalls.md): the lessons-learned log, for prompts, the renderer and the maker.
+- [Ecosystem & references](references.md): Gemini AI, open-source web avatar repos, stage animation/hitboxes, webcam tracking, and OBS guides.

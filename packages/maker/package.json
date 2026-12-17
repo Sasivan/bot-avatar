@@ -32,7 +32,7 @@
     "./src/*.js"
   ],
   "peerDependencies": {
-    "@bot-avatar/core": "workspace:^"
+    "@bot-avatar/core": "*"
   },
   "peerDependenciesMeta": {
     "@bot-avatar/core": {

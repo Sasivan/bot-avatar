@@ -5,6 +5,6 @@ import vue from '@vitejs/plugin-vue';
 export default defineConfig({
   base: './',
   plugins: [vue()],
-  server: { host: '127.0.0.1', port: 9090, strictPort: true },
+  server: { host: '0.0.0.0', port: 3000, strictPort: true, allowedHosts: true },
   build: { chunkSizeWarningLimit: 2000 },
 });

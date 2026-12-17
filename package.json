@@ -13,9 +13,28 @@
     "url": "https://github.com/Jaciezyt/bot-avatar/issues"
   },
   "scripts": {
-    "dev": "pnpm --filter playground dev",
-    "build": "pnpm --filter playground build",
-    "typecheck": "pnpm --filter playground typecheck"
+    "dev": "npm run dev --workspace=apps/playground",
+    "build": "npm run build --workspace=apps/playground",
+    "typecheck": "npm run typecheck --workspace=apps/playground"
   },
-  "packageManager": "pnpm@11.8.0"
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "dependencies": {
+    "@mojs/core": "^1.7.1",
+    "@tsparticles/engine": "^4.6.0",
+    "@tsparticles/preset-bubbles": "^4.6.0",
+    "@tsparticles/preset-fire": "^4.6.0",
+    "@tsparticles/preset-firefly": "^4.6.0",
+    "@tsparticles/preset-snow": "^4.6.0",
+    "@tsparticles/preset-stars": "^4.6.0",
+    "@tsparticles/preset-triangles": "^4.6.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "canvas-confetti": "^1.9.4",
+    "lucide-vue-next": "^1.0.0",
+    "modern-screenshot": "^4.7.0",
+    "tsparticles": "^4.6.0",
+    "typed.js": "^3.0.0"
+  }
 }

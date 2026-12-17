@@ -72,6 +72,7 @@ Open the [online Maker](https://bot-avatar.com/#/maker) (or run `pnpm dev` local
 - [Rig reference](docs/en/rig.md): every tuning parameter
 - [Development](docs/en/development.md): repo layout, scripts, tools
 - [Pitfalls and lessons](docs/en/pitfalls.md): what went wrong and how it was fixed
+- [Ecosystem & references](docs/en/references.md): Gemini AI, web avatar/PNGTuber repos, stage animation/hitboxes, webcam tracking, and OBS guides
 
 ## Development
 
